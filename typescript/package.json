@@ -65,7 +65,7 @@
   },
   "homepage": "https://github.com/smartcontractkit/data-streams-sdk/tree/main/typescript#readme",
   "dependencies": {
-    "ox": "0.16.0",
+    "ox": "0.16.2",
     "ws": "^8.18.3"
   },
   "peerDependencies": {
