@@ -17,4 +17,5 @@ export type {
   DecodedV12Report,
   DecodedV13Report,
   DecodedV14Report,
+  DecodedV15Report,
 } from "../types/report";
