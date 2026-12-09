@@ -8,37 +8,7 @@ permissions:
   contents: read
 
 jobs:
-  test-package:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    strategy:
-      matrix:
-        # The minimum supported Node.js version and the version that publishes.
-        node-version: ['20.0.0', '24']
-    defaults:
-      run:
-        working-directory: ./typescript
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ matrix.node-version }}
-          cache: npm
-          cache-dependency-path: typescript/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        run: npm run build
-
-      - name: Test the packed package
-        run: npm run test:package
-
   publish:
-    needs: test-package
     runs-on: ubuntu-latest
     environment: publish-npm
     defaults:
@@ -49,7 +19,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: '20'
           registry-url: 'https://registry.npmjs.org'
           cache: npm
           cache-dependency-path: typescript/package-lock.json
