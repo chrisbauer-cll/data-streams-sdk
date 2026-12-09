@@ -15,7 +15,7 @@ jobs:
     strategy:
       matrix:
         # The minimum supported Node.js version and the version that publishes.
-        node-version: ['22.12.0', '24']
+        node-version: ['20.0.0', '24']
     defaults:
       run:
         working-directory: ./typescript

@@ -1,6 +1,6 @@
 // Installs the packed package in a clean project and decodes real reports through the
 // published entry points, with CommonJS require and with ESM import. Jest cannot test this:
-// it imports src and compiles ox to CommonJS, so it skips the exports map and require(esm).
+// it imports src, so it skips the build output, the exports map, and the installed dependencies.
 //
 // Run `npm run build` first. The checks use the Node.js version that runs this script.
 import { execFileSync } from "node:child_process";
